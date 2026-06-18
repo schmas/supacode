@@ -9,6 +9,7 @@ public enum OpenWorktreeAction: CaseIterable, Identifiable {
   case alacritty
   case androidStudio
   case antigravity
+  case antigravityIDE
   case editor
   case finder
   case cursor
@@ -45,6 +46,7 @@ public enum OpenWorktreeAction: CaseIterable, Identifiable {
     case .alacritty: "Alacritty"
     case .androidStudio: "Android Studio"
     case .antigravity: "Antigravity"
+    case .antigravityIDE: "Antigravity IDE"
     case .cursor: "Cursor"
     case .githubDesktop: "GitHub Desktop"
     case .gitkraken: "GitKraken"
@@ -76,8 +78,8 @@ public enum OpenWorktreeAction: CaseIterable, Identifiable {
     switch self {
     case .finder: "Finder"
     case .editor: "$EDITOR"
-    case .alacritty, .androidStudio, .antigravity, .cursor, .fork, .githubDesktop, .gitkraken,
-      .gitup, .ghostty, .intellij, .kitty, .pycharm, .rubymine, .rustrover, .smartgit,
+    case .alacritty, .androidStudio, .antigravity, .antigravityIDE, .cursor, .fork, .githubDesktop,
+      .gitkraken, .gitup, .ghostty, .intellij, .kitty, .pycharm, .rubymine, .rustrover, .smartgit,
       .sourcetree, .sublimeMerge, .terminal, .vscode, .vscodeInsiders, .vscodium, .warp,
       .webstorm, .wezterm, .windsurf, .xcode, .zed:
       title
@@ -99,8 +101,8 @@ public enum OpenWorktreeAction: CaseIterable, Identifiable {
     switch self {
     case .finder, .editor:
       return true
-    case .alacritty, .androidStudio, .antigravity, .cursor, .fork, .githubDesktop, .gitkraken,
-      .gitup, .ghostty, .intellij, .kitty, .pycharm, .rubymine, .rustrover, .smartgit,
+    case .alacritty, .androidStudio, .antigravity, .antigravityIDE, .cursor, .fork, .githubDesktop,
+      .gitkraken, .gitup, .ghostty, .intellij, .kitty, .pycharm, .rubymine, .rustrover, .smartgit,
       .sourcetree, .sublimeMerge, .terminal, .vscode, .vscodeInsiders, .vscodium, .warp,
       .webstorm, .wezterm, .windsurf, .xcode, .zed:
       return NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleIdentifier) != nil
@@ -114,6 +116,7 @@ public enum OpenWorktreeAction: CaseIterable, Identifiable {
     case .alacritty: "alacritty"
     case .androidStudio: "android-studio"
     case .antigravity: "antigravity"
+    case .antigravityIDE: "antigravity-ide"
     case .cursor: "cursor"
     case .fork: "fork"
     case .githubDesktop: "github-desktop"
@@ -148,6 +151,7 @@ public enum OpenWorktreeAction: CaseIterable, Identifiable {
     case .alacritty: "org.alacritty"
     case .androidStudio: "com.google.android.studio"
     case .antigravity: "com.google.antigravity"
+    case .antigravityIDE: "com.google.antigravity-ide"
     case .cursor: "com.todesktop.230313mzl4w4u92"
     case .fork: "com.DanPristupov.Fork"
     case .githubDesktop: "com.github.GitHubClient"
@@ -191,6 +195,7 @@ public enum OpenWorktreeAction: CaseIterable, Identifiable {
     .rubymine,
     .rustrover,
     .antigravity,
+    .antigravityIDE,
   ]
   public static let terminalPriority: [OpenWorktreeAction] = [
     .ghostty,

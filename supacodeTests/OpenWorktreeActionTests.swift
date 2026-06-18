@@ -9,6 +9,7 @@ struct OpenWorktreeActionTests {
 
     #expect(settingsIDs.contains("android-studio"))
     #expect(settingsIDs.contains("antigravity"))
+    #expect(settingsIDs.contains("antigravity-ide"))
     #expect(settingsIDs.contains("intellij"))
     #expect(settingsIDs.contains("rubymine"))
     #expect(settingsIDs.contains("rustrover"))
@@ -16,6 +17,18 @@ struct OpenWorktreeActionTests {
     #expect(settingsIDs.contains("warp"))
     #expect(settingsIDs.contains("webstorm"))
     #expect(settingsIDs.contains("pycharm"))
+  }
+
+  @Test func antigravityIDEIsDistinctFromAgentApp() {
+    #expect(OpenWorktreeAction.antigravityIDE.title == "Antigravity IDE")
+    #expect(OpenWorktreeAction.antigravityIDE.settingsID == "antigravity-ide")
+    #expect(OpenWorktreeAction.antigravityIDE.bundleIdentifier == "com.google.antigravity-ide")
+    #expect(OpenWorktreeAction.antigravity.bundleIdentifier == "com.google.antigravity")
+    #expect(OpenWorktreeAction.antigravityIDE.bundleIdentifier != OpenWorktreeAction.antigravity.bundleIdentifier)
+  }
+
+  @Test func antigravityIDEIsInEditorPriority() {
+    #expect(OpenWorktreeAction.editorPriority.contains(.antigravityIDE))
   }
 
   @Test func jetBrainsIDEsHaveCorrectBundleIdentifiers() {
